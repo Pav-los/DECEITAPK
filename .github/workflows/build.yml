@@ -2,8 +2,6 @@ name: Build Android APK
 on:
   push:
   workflow_dispatch:
-permissions:
-  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -18,13 +16,7 @@ jobs:
         with:
           gradle-version: 8.9
       - run: gradle assembleDebug --no-daemon
-      - run: cp app/build/outputs/apk/debug/app-debug.apk Deceit.apk
       - uses: actions/upload-artifact@v4
         with:
           name: Deceit-APK
-          path: Deceit.apk
-      - uses: softprops/action-gh-release@v2
-        with:
-          tag_name: latest
-          name: Deceit for Android
-          files: Deceit.apk
+          path: app/build/outputs/apk/debug/app-debug.apk
