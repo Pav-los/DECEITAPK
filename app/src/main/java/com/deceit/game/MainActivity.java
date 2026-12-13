@@ -76,7 +76,15 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public boolean speak(String text, String lang, String id) {
             if (!ttsReady) return false;
-            Locale loc = "el".equals(lang) ? new Locale("el", "GR") : Locale.UK;
+            Locale loc;
+            switch (lang) {
+                case "el": loc = new Locale("el", "GR"); break;
+                case "de": loc = Locale.GERMANY; break;
+                case "fr": loc = Locale.FRANCE; break;
+                case "es": loc = new Locale("es", "ES"); break;
+                case "it": loc = Locale.ITALY; break;
+                default: loc = Locale.UK;
+            }
             int r = tts.setLanguage(loc);
             if (r == TextToSpeech.LANG_MISSING_DATA || r == TextToSpeech.LANG_NOT_SUPPORTED) return false;
             return tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, id) == TextToSpeech.SUCCESS;
